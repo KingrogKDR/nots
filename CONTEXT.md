@@ -1,4 +1,4 @@
-# Vault Viewer
+# nots
 
 A private, read-only window onto one person's Obsidian vault. It is readable from any device and works offline. Editing happens only in Obsidian on the desktop; everything here publishes the vault and displays it.
 

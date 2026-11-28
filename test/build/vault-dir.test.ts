@@ -14,7 +14,7 @@ describe("VAULT_DIR", () => {
   }, 30_000);
 
   test("the build fails naming VAULT_DIR and the path when it does not exist", async () => {
-    const missing = join(tmpdir(), "vault-viewer-no-such-vault");
+    const missing = join(tmpdir(), "nots-no-such-vault");
     const build = await buildSite({ vaultDir: missing });
 
     expect(build.ok).toBe(false);

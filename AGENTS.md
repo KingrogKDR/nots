@@ -1,11 +1,11 @@
-# vault-viewer
+# nots
 
 A read-only, offline-capable website for one person's Obsidian vault. It is built statically with Astro, hosted on Cloudflare Pages behind Cloudflare Access, and fed by `vaultsync`, a Go CLI that pushes the vault to a private GitHub repo every hour.
 
 ## Read before working
 
 1. `CONTEXT.md`: the glossary. Use its terms in code, tests, issues and commits (e.g. **vault file**, **note**, **attachment**, **large file**, **deploy**).
-2. `docs/specs/vault-viewer.md`: the full spec. Its user stories, decisions, test seams and 8 milestones are what we build against.
+2. `docs/specs/nots.md`: the full spec. Its user stories, decisions, test seams and 8 milestones are what we build against.
 3. `docs/adr/`: decisions that are hard to reverse. If a change contradicts one, say so explicitly instead of quietly working around it.
 
 ## Hard rules
@@ -67,7 +67,7 @@ Where a skill or tool says to run `npx`, run the same command with `bunx`.
 
 ### Issue tracker
 
-GitHub Issues on `KingrogKDR/vault-viewer` via the `gh` CLI. The repo is public, so issues must never contain vault content. See `docs/agents/issue-tracker.md`.
+GitHub Issues on `KingrogKDR/nots` via the `gh` CLI. The repo is public, so issues must never contain vault content. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
