@@ -31,7 +31,7 @@ const OUT_PARENT = join(REPO_ROOT, ".astro", "test-builds");
 
 async function makeTempDir(prefix: string, parent = tmpdir()): Promise<string> {
   await mkdir(parent, { recursive: true });
-  const dir = await mkdtemp(join(parent, `vault-viewer-${prefix}-`));
+  const dir = await mkdtemp(join(parent, `nots-${prefix}-`));
   tempDirs.push(dir);
   return dir;
 }

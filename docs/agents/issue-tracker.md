@@ -11,7 +11,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
 
-The repo is `KingrogKDR/vault-viewer` (public). `gh` infers it from `git remote -v` when run inside the clone.
+The repo is `KingrogKDR/nots` (public). `gh` infers it from `git remote -v` when run inside the clone.
 
 **This repo is public.** Never paste vault content, note titles beyond what is needed, private repo contents, or secrets into issues or comments.
 

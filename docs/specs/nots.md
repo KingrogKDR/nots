@@ -1,12 +1,12 @@
 ---
-title: Vault Viewer — Spec
+title: nots — Spec
 status: ready-for-agent
 labels: [ready-for-agent]
 source: Vault Viewer Plan (2026-11-23), kept in the private vault
 created: 2026-11-24
 ---
 
-# Vault Viewer — Spec
+# nots — Spec
 
 ## Problem Statement
 
@@ -19,7 +19,7 @@ I want to read the whole vault from any device, my phone included, and offline w
 There are three parts:
 
 1. **vaultsync.** A small desktop CLI, run every hour, keeps the vault backed up to a private GitHub repo (`Obsidian_notes`). Files over 20 MB go to a private Cloudflare R2 bucket instead of git, and a manifest in the vault records where each one went.
-2. **The vault viewer.** A read-only static site, built daily from that repo (or on demand), runs on Cloudflare Pages behind Cloudflare Access with GitHub login. Every file type has a viewer:
+2. **The site (nots).** A read-only static site, built daily from that repo (or on demand), runs on Cloudflare Pages behind Cloudflare Access with GitHub login. Every file type has a viewer:
    - notes are rendered with Obsidian's syntax (wikilinks, embeds, callouts, tags, backlinks);
    - PDFs open in a PDF viewer, and Office files are converted to PDF;
    - media plays inline;
@@ -147,7 +147,7 @@ There are three parts:
 ## Implementation Decisions
 
 ### Repos and stack
-- Two repos. The private `Obsidian_notes` repo holds the vault and is the source of truth. The public `vault-viewer` repo holds the site, the `vaultsync` CLI and CI. This project is `vault-viewer`.
+- Two repos. The private `Obsidian_notes` repo holds the vault and is the source of truth. The public `nots` repo holds the site, the `vaultsync` CLI and CI. This project is `nots`.
 - The site uses Astro (v7) with static output, built on Bun (there is no npm on the dev machine). Markdown goes through a unified pipeline we own: remark-parse, GFM, frontmatter, remark-rehype with raw HTML allowed, rehype-raw, heading slugs, then our own remark/rehype plugins. We don't use Astro's built-in markdown or content collections, so the Obsidian behaviour stays entirely in our plugins.
 - Raw HTML in notes is allowed. The content is self-authored and behind Access. HTML *files* are still sandboxed in the viewer.
 - `vaultsync` is written in Go, as a command in the same repo.
@@ -213,7 +213,7 @@ There are three parts:
 - The CLI never deletes from R2 and never force-pushes. `--dry-run` prints the planned actions and changes nothing.
 - systemd user units: `vaultsync.service` (oneshot) and `vaultsync.timer` (`OnCalendar=hourly`, `Persistent=true`).
 
-### Build pipeline (GitHub Actions in vault-viewer)
+### Build pipeline (GitHub Actions in nots)
 - Triggers: a daily `schedule` and `workflow_dispatch`.
 - Check out `Obsidian_notes` with a read-only deploy key. Compare its HEAD SHA with the last deployed SHA, which is kept in the Actions cache. Skip if they're equal and the run isn't manual.
 - Steps: LibreOffice conversion (cached by content hash) → read `git log` for per-file last-edited dates and the recently-changed list → Astro build → Pagefind → `wrangler pages deploy`.

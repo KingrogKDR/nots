@@ -184,7 +184,7 @@ finish() {
 # Replace the example below. Set TOTAL_STAGES to match the stages you write.
 # ──────────────────────────────────────────────────────────────────────────
 
-# Vault viewer, Milestone 1 (#13): one-time Cloudflare + Access setup, then the
+# nots, Milestone 1 (#13): one-time Cloudflare + Access setup, then the
 # first manual deploy. Real vault content is uploaded only after an automated
 # check proves Access turns away unauthenticated requests (ADR-0002).
 # Re-run any time to re-check protection (e.g. after changing Pages settings).
@@ -198,12 +198,12 @@ TOTAL_STAGES=10
 WRANGLER="wrangler@4.160.0"
 wr() { bunx "$WRANGLER" "$@"; }
 
-UA="vault-viewer-check/1.0"
-PLACEHOLDER_MARK="vault-viewer-placeholder-7f3a"
+UA="nots-check/1.0"
+PLACEHOLDER_MARK="nots-placeholder-7f3a"
 CHECK_BRANCH="access-check"
 
 cd "$(dirname "$0")/.."
-[[ -f package.json && -f public/_headers ]] || { printf 'Run this from the vault-viewer repo.\n'; exit 1; }
+[[ -f package.json && -f public/_headers ]] || { printf 'Run this from the nots repo.\n'; exit 1; }
 
 # _host_of URL: the hostname of an absolute URL (lowercased, no port/userinfo).
 _host_of() {
@@ -263,7 +263,7 @@ share_gate() {
   fi
 }
 
-banner "Vault viewer: Cloudflare + Access setup and first deploy (#13)"
+banner "nots: Cloudflare + Access setup and first deploy (#13)"
 
 # ── 1 ─────────────────────────────────────────────────────────────────────
 stage "Cloudflare account + Zero Trust Free"
@@ -296,7 +296,7 @@ stage "GitHub as the only login method"
 TEAM_DOMAIN="https://$CF_ACCESS_TEAM.cloudflareaccess.com"
 say "First a GitHub OAuth app, then plug it into Zero Trust."
 open_url "https://github.com/settings/applications/new"
-step "Application name: anything you'll recognise, e.g. 'Vault viewer login'."
+step "Application name: anything you'll recognise, e.g. 'nots login'."
 step "Homepage URL:   $TEAM_DOMAIN"
 step "Callback URL:   $TEAM_DOMAIN/cdn-cgi/access/callback"
 step "Register, copy the Client ID, then 'Generate a new client secret' and copy it."
@@ -325,8 +325,8 @@ pause
 
 # ── 5 ─────────────────────────────────────────────────────────────────────
 stage "Create the Pages project (direct upload)"
-ask CF_PAGES_PROJECT "Pages project name (Enter for vault-viewer):"
-CF_PAGES_PROJECT="${CF_PAGES_PROJECT:-vault-viewer}"
+ask CF_PAGES_PROJECT "Pages project name (Enter for nots):"
+CF_PAGES_PROJECT="${CF_PAGES_PROJECT:-nots}"
 write_env CF_PAGES_PROJECT "$CF_PAGES_PROJECT"
 if create_out=$(wr pages project create "$CF_PAGES_PROJECT" --production-branch main 2>&1); then
   printf '%s\n' "$create_out" | sed 's/^/  /'
@@ -337,7 +337,7 @@ else
   printf '%s\n' "$create_out" | sed 's/^/  /'
   warn "Creating the project failed (see above)."; exit 1
 fi
-note "If that hostname was taken, Cloudflare adds a suffix (e.g. vault-viewer-abc.pages.dev)."
+note "If that hostname was taken, Cloudflare adds a suffix (e.g. nots-abc.pages.dev)."
 open_url "https://dash.cloudflare.com/?to=/:account/workers-and-pages"
 step "Open the project and read its *.pages.dev hostname."
 ask CF_PAGES_HOST "The project's hostname, e.g. $CF_PAGES_PROJECT.pages.dev:"
@@ -403,7 +403,7 @@ if confirm "Set up sharing now? (Skip it and nothing is ever shared; re-run this
   note "(For the deploy workflow. This run's build below gets it directly.)"
   open_url "https://one.dash.cloudflare.com/"
   step "Zero Trust > Access > Applications > Add an application > Self-hosted."
-  step "Application name: e.g. 'Vault viewer shared pages'."
+  step "Application name: e.g. 'nots shared pages'."
   step "Public hostname: domain $CF_PAGES_HOST, path: s/   (production only; previews stay fully protected)."
   step "Add a policy: Action Bypass; Include > Everyone. Nothing else. Save the application."
   warn "Bypass belongs ONLY on this /s/ application. Leave the $CF_PAGES_HOST application as it is (Allow, your email)."
